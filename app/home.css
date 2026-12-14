@@ -1,0 +1,707 @@
+:root,
+html[data-theme="dark"] {
+  --bg-surface-1: oklch(14.5% 0 none);
+  --bg-surface-2: oklch(14.1% 0.005 285.823);
+  --bg-surface-3: oklch(14.7% 0.004 49.25);
+
+  --brand-primary: oklch(39.8% 0.195 277.366);
+  --brand-primary-hover: oklch(44% 0.195 277.366);
+  --brand-light: oklch(97% 0.014 254.604);
+  --brand-deep: oklch(28.2% 0.091 267.935);
+
+  --brand-secondary-accent: oklch(62.7% 0.265 303.9);
+  --brand-secondary-light: oklch(98.4% 0.019 200.873);
+  --brand-secondary-danger: oklch(57.7% 0.245 27.325);
+  --neon-blue: oklch(62.3% 0.214 259.815);
+
+  --glow-welcome: oklch(65.6% 0.241 354.308);
+  --glow-to: oklch(52.5% 0.223 3.958);
+  --glow-cscclubs: oklch(45.7% 0.24 277.023);
+  --glow-official: oklch(57.7% 0.245 27.325);
+  --glow-blogspot: oklch(79.2% 0.209 151.711);
+  --glow-website: oklch(42.4% 0.199 265.638);
+
+  --csc-logo-filter: invert(1) hue-rotate(180deg);
+  --csc-bg-blur: 10px;
+  --csc-bg-opacity: 0.26;
+
+  --font-quivert: Impact, "Arial Black", sans-serif;
+  --font-dongle: sans-serif;
+}
+
+html[data-theme="light"],
+.blog-shell[data-theme="light"] {
+  --bg-surface-1: oklch(98.4% 0.019 200.873);
+  --bg-surface-2: oklch(97% 0.014 254.604);
+  --bg-surface-3: oklch(95.5% 0.012 260);
+  --brand-light: #000000;
+  --brand-secondary-light: #000000;
+
+  --csc-logo-filter: none;
+  --csc-bg-blur: 3px;
+  --csc-bg-opacity: 0.16;
+}
+
+.blog-shell {
+  position: relative;
+  min-height: 100vh;
+  font-family: var(--font-dongle);
+  background-image: linear-gradient(
+    180deg,
+    var(--bg-surface-1) 0%,
+    var(--bg-surface-2) 52%,
+    var(--bg-surface-3) 100%
+  );
+  color: var(--brand-light);
+  overflow-x: clip;
+  transition: background-image 220ms ease, color 220ms ease;
+}
+
+/* Blurred background using /csc-logo.png */
+.blog-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--csc-bg-logo, url("/csc-logo.png"));
+  background-repeat: no-repeat;
+  background-position: center 42%;
+  background-size: min(62vw, 540px);
+  filter: var(--csc-logo-filter) blur(var(--csc-bg-blur));
+  opacity: var(--csc-bg-opacity);
+  transform: scale(1.04);
+  transition: filter 200ms ease, opacity 200ms ease;
+}
+
+.blog-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.blog-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: color-mix(in oklab, var(--bg-surface-2) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in oklab, var(--brand-deep) 65%, transparent);
+}
+
+.blog-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: color-mix(in oklab, var(--brand-deep) 55%, var(--bg-surface-2));
+  color: var(--brand-secondary-light);
+  border: 1px solid color-mix(in oklab, var(--neon-blue) 55%, transparent);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.blog-theme-toggle:hover {
+  border-color: var(--brand-secondary-accent);
+  background-color: color-mix(in oklab, var(--brand-secondary-accent) 18%, var(--bg-surface-2));
+}
+
+/* Slide-out sidebar */
+.blog-menu-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.blog-menu-trigger {
+  font-weight: 600;
+}
+
+.blog-sidebar-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: flex-start;
+  font-family: var(--font-dongle);
+}
+
+.blog-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.blog-sidebar {
+  position: relative;
+  z-index: 61;
+  width: min(23rem, 88vw);
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface-2);
+  color: var(--brand-secondary-light);
+  border-right: 1px solid color-mix(in oklab, var(--neon-blue) 50%, transparent);
+  box-shadow: 16px 0 40px -12px rgba(0, 0, 0, 0.65);
+  padding: 1.15rem;
+  gap: 1.15rem;
+}
+
+.blog-sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--brand-deep) 65%, transparent);
+}
+
+.blog-sidebar__title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.blog-sidebar__close {
+  padding: 0.35rem 0.65rem;
+}
+
+.blog-sidebar__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.blog-sidebar__section {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--brand-deep) 55%, transparent);
+}
+
+.blog-sidebar__section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.blog-sidebar__heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: color-mix(in oklab, var(--brand-secondary-light) 82%, transparent);
+}
+
+.blog-sidebar__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.blog-menu-panel__theme-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.blog-menu-panel__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brand-secondary-light);
+}
+
+.blog-menu-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.blog-menu-item-btn {
+  width: 100%;
+  justify-content: flex-start;
+  text-decoration: none;
+}
+
+.blog-menu-item-btn--active {
+  border-color: var(--brand-secondary-accent);
+}
+
+/* Paragraph directly beneath the logo and hero writing */
+.blog-hero-who-we-are {
+  margin-top: 0.35rem;
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.blog-who-we-are-wrap {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.blog-who-we-are-text {
+  margin: 0;
+  padding: 0.85rem 1.1rem;
+  max-width: 34rem;
+  border-radius: 0.9rem;
+  background-color: color-mix(in oklab, var(--bg-surface-2) 96%, transparent);
+  border: 1px solid color-mix(in oklab, var(--neon-blue) 45%, transparent);
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.4);
+  color: var(--brand-secondary-light);
+  font-family: var(--font-dongle);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.blog-logo-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.blog-logo-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in oklab, var(--neon-blue) 65%, transparent);
+  background-color: color-mix(in oklab, oklch(97% 0.014 254.604) 92%, transparent);
+  box-shadow: 0 0 18px color-mix(in oklab, var(--neon-blue) 45%, transparent);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.blog-logo-img {
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+  filter: var(--csc-logo-filter);
+  transition: filter 200ms ease;
+}
+
+.blog-logo-text {
+  font-family: var(--font-dongle);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--brand-secondary-light);
+  text-shadow:
+    0 0 8px color-mix(in oklab, var(--neon-blue) 95%, transparent),
+    0 0 20px color-mix(in oklab, var(--neon-blue) 85%, transparent),
+    0 0 38px color-mix(in oklab, var(--neon-blue) 65%, transparent);
+}
+
+html[data-theme="light"] .blog-logo-text,
+.blog-shell[data-theme="light"] .blog-logo-text {
+  text-shadow: none;
+}
+
+.blog-container {
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.blog-body-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 1.35rem;
+  border: 1px solid color-mix(in oklab, var(--neon-blue) 28%, transparent);
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in oklab, var(--glow-cscclubs) 18%, transparent) 0%,
+    color-mix(in oklab, var(--glow-welcome) 12%, transparent) 52%,
+    transparent 82%
+  );
+  box-shadow:
+    inset 0 0 36px color-mix(in oklab, var(--neon-blue) 14%, transparent),
+    0 16px 40px -16px rgba(0, 0, 0, 0.45);
+}
+
+.blog-body-hero::before {
+  content: none;
+}
+
+html[data-theme="light"] .blog-body-hero,
+.blog-shell[data-theme="light"] .blog-body-hero {
+  background: transparent;
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.2);
+}
+
+.blog-hero-top-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.55rem 0.85rem;
+}
+
+/* Exact symmetric centering around the middle circular logo */
+.blog-hero-orbit {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .blog-hero-orbit {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .blog-hero-side--left {
+    justify-self: end;
+    text-align: right;
+  }
+
+  .blog-hero-side--right {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+.blog-hero-center-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 6.25rem;
+  width: 6.25rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: color-mix(in oklab, oklch(97% 0.014 254.604) 94%, transparent);
+  border: 1.5px solid color-mix(in oklab, var(--neon-blue) 85%, transparent);
+  box-shadow:
+    0 0 22px color-mix(in oklab, var(--neon-blue) 75%, transparent),
+    0 0 46px color-mix(in oklab, var(--neon-blue) 42%, transparent);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.blog-hero-glow-title {
+  --backlight-color: var(--neon-blue);
+  font-family: var(--font-quivert);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 4.3vw, 2.95rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--brand-secondary-light);
+  text-shadow:
+    0 0 8px color-mix(in oklab, var(--backlight-color) 98%, transparent),
+    0 0 20px color-mix(in oklab, var(--backlight-color) 88%, transparent),
+    0 0 42px color-mix(in oklab, var(--backlight-color) 68%, transparent);
+}
+
+html[data-theme="light"] .blog-hero-glow-title,
+.blog-shell[data-theme="light"] .blog-hero-glow-title {
+  color: #ffffff;
+  -webkit-text-stroke: 1.5px #000000;
+  paint-order: stroke fill;
+  text-shadow:
+    -1px -1px 0 #000000,
+    1px -1px 0 #000000,
+    -1px 1px 0 #000000,
+    1px 1px 0 #000000;
+}
+
+.blog-glow--welcome {
+  --backlight-color: var(--glow-welcome);
+}
+
+.blog-glow--to {
+  --backlight-color: var(--glow-to);
+}
+
+.blog-glow--cscclubs {
+  --backlight-color: var(--glow-cscclubs);
+}
+
+.blog-glow--official {
+  --backlight-color: var(--glow-official);
+}
+
+.blog-glow--blogspot {
+  --backlight-color: var(--glow-blogspot);
+}
+
+.blog-glow--website {
+  --backlight-color: var(--glow-website);
+}
+
+/* Smooth slide-down drawer for Make a Wish */
+.blog-wish-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blog-wish-collapse--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.blog-wish-collapse__inner {
+  overflow: hidden;
+  padding-top: 0.25rem;
+}
+
+/* Distinct dedicated category blog page banner */
+.blog-track-page-banner {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--brand-primary) 26%, var(--bg-surface-2)) 0%,
+    color-mix(in oklab, var(--brand-secondary-accent) 18%, var(--bg-surface-2)) 100%
+  );
+  border: 1px solid color-mix(in oklab, var(--neon-blue) 55%, transparent);
+  border-radius: 1.15rem;
+  padding: 1.35rem 1.5rem;
+  box-shadow:
+    0 0 24px color-mix(in oklab, var(--neon-blue) 20%, transparent),
+    0 14px 32px -14px rgba(0, 0, 0, 0.45);
+}
+
+/* Member & Admin Profile Pictures (PFPs) */
+.blog-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid color-mix(in oklab, var(--neon-blue) 60%, var(--brand-secondary-accent));
+  background-color: color-mix(in oklab, var(--brand-deep) 80%, var(--bg-surface-1));
+  color: var(--brand-secondary-light);
+  font-weight: 800;
+  box-shadow: 0 0 12px color-mix(in oklab, var(--neon-blue) 30%, transparent);
+}
+
+.blog-avatar--sm {
+  height: 1.45rem;
+  width: 1.45rem;
+  font-size: 0.65rem;
+}
+
+.blog-avatar--md {
+  height: 2.35rem;
+  width: 2.35rem;
+  font-size: 0.85rem;
+}
+
+.blog-avatar--lg {
+  height: 4rem;
+  width: 4rem;
+  font-size: 1.25rem;
+}
+
+.blog-avatar-img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.blog-muted {
+  color: color-mix(in oklab, var(--brand-secondary-light) 78%, transparent);
+}
+
+.blog-card {
+  background-color: color-mix(in oklab, var(--bg-surface-2) 94%, transparent);
+  border: 1px solid color-mix(in oklab, var(--brand-deep) 65%, transparent);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.35);
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.blog-card:hover {
+  border-color: color-mix(in oklab, var(--brand-secondary-accent) 55%, transparent);
+}
+
+.blog-wish-center {
+  max-width: 38rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.blog-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: color-mix(in oklab, var(--brand-secondary-accent) 20%, var(--bg-surface-1));
+  color: var(--brand-secondary-light);
+  border: 1px solid color-mix(in oklab, var(--brand-secondary-accent) 55%, transparent);
+}
+
+.blog-badge--pending {
+  background-color: color-mix(in oklab, var(--brand-secondary-accent) 25%, transparent);
+  border-color: var(--brand-secondary-accent);
+  color: var(--brand-secondary-light);
+}
+
+.blog-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background-color: var(--brand-primary);
+  color: oklch(98.4% 0.019 200.873);
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 0.65rem;
+  border: 1px solid color-mix(in oklab, oklch(97% 0.014 254.604) 24%, transparent);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.blog-btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+  border-color: color-mix(in oklab, var(--brand-secondary-accent) 65%, transparent);
+}
+
+.blog-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background-color: color-mix(in oklab, var(--brand-deep) 24%, var(--bg-surface-2));
+  color: var(--brand-secondary-light);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.65rem;
+  border: 1px solid color-mix(in oklab, var(--brand-secondary-accent) 40%, var(--brand-deep));
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.blog-btn-secondary:hover {
+  background-color: color-mix(in oklab, var(--brand-secondary-accent) 22%, var(--bg-surface-2));
+  border-color: var(--brand-secondary-accent);
+}
+
+.blog-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in oklab, var(--brand-secondary-danger) 24%, var(--bg-surface-1));
+  color: var(--brand-secondary-light);
+  font-weight: 500;
+  font-size: 0.8rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.6rem;
+  border: 1px solid color-mix(in oklab, var(--brand-secondary-danger) 75%, transparent);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.blog-btn-danger:hover {
+  background-color: color-mix(in oklab, var(--brand-secondary-danger) 42%, var(--bg-surface-1));
+}
+
+.blog-input,
+.blog-textarea,
+.blog-select {
+  width: 100%;
+  background-color: var(--bg-surface-1);
+  color: var(--brand-secondary-light);
+  border: 1px solid color-mix(in oklab, var(--brand-deep) 65%, var(--brand-secondary-light) 15%);
+  border-radius: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.blog-input:focus,
+.blog-textarea:focus,
+.blog-select:focus {
+  border-color: var(--brand-secondary-accent);
+}
+
+.upvote-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.1rem;
+  padding: 0.55rem 0.5rem;
+  border-radius: 0.75rem;
+  background-color: var(--bg-surface-1);
+  border: 1px solid color-mix(in oklab, var(--brand-deep) 65%, var(--brand-secondary-light) 15%);
+  color: var(--brand-secondary-light);
+}
+
+.upvote-pill--interactive {
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.upvote-pill--interactive:hover {
+  border-color: var(--brand-secondary-accent);
+}
+
+.upvote-pill--active {
+  background-color: color-mix(in oklab, var(--brand-secondary-accent) 24%, var(--brand-primary));
+  border-color: var(--brand-secondary-accent);
+  color: oklch(98.4% 0.019 200.873);
+}
+
+.blog-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--bg-surface-1);
+  color: var(--brand-secondary-light);
+  border: 1px solid color-mix(in oklab, var(--brand-deep) 65%, var(--brand-secondary-light) 15%);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.blog-tag-chip:hover {
+  border-color: color-mix(in oklab, var(--brand-secondary-accent) 65%, transparent);
+}
+
+.blog-tag-chip--active {
+  background-color: color-mix(in oklab, var(--brand-secondary-accent) 26%, var(--brand-primary));
+  border-color: var(--brand-secondary-accent);
+  color: oklch(98.4% 0.019 200.873);
+}

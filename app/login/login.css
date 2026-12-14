@@ -1,0 +1,107 @@
+.login-shell {
+  min-height: 100vh;
+  background-image: linear-gradient(
+    180deg,
+    oklch(14.5% 0 none) 0%,
+    oklch(14.1% 0.005 285.823) 52%,
+    oklch(14.7% 0.004 49.25) 100%
+  );
+  color: oklch(97% 0.014 254.604);
+}
+
+.login-topbar {
+  background-color: color-mix(in oklab, oklch(14.1% 0.005 285.823) 86%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in oklab, oklch(28.2% 0.091 267.935) 65%, transparent);
+}
+
+.login-container {
+  max-width: 30rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.login-muted {
+  color: color-mix(in oklab, oklch(98.4% 0.019 200.873) 70%, transparent);
+}
+
+.login-card {
+  background-color: oklch(14.1% 0.005 285.823);
+  border: 1px solid color-mix(in oklab, oklch(28.2% 0.091 267.935) 75%, transparent);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+.login-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: color-mix(in oklab, oklch(62.7% 0.265 303.9) 22%, oklch(28.2% 0.091 267.935));
+  color: oklch(98.4% 0.019 200.873);
+  border: 1px solid color-mix(in oklab, oklch(62.7% 0.265 303.9) 55%, transparent);
+}
+
+.login-input {
+  width: 100%;
+  background-color: color-mix(in oklab, oklch(14.5% 0 none) 80%, transparent);
+  color: oklch(98.4% 0.019 200.873);
+  border: 1px solid color-mix(in oklab, oklch(28.2% 0.091 267.935) 80%, transparent);
+  border-radius: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.login-input:focus {
+  border-color: oklch(62.7% 0.265 303.9);
+}
+
+.login-btn-primary {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  background-color: oklch(39.8% 0.195 277.366);
+  color: oklch(98.4% 0.019 200.873);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 0.65rem;
+  border: 1px solid color-mix(in oklab, oklch(98.4% 0.019 200.873) 16%, transparent);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.login-btn-primary:hover {
+  background-color: oklch(44% 0.195 277.366);
+  border-color: color-mix(in oklab, oklch(62.7% 0.265 303.9) 65%, transparent);
+}
+
+.login-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in oklab, oklch(28.2% 0.091 267.935) 65%, transparent);
+  color: oklch(98.4% 0.019 200.873);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.65rem;
+  border: 1px solid color-mix(in oklab, oklch(62.7% 0.265 303.9) 35%, oklch(28.2% 0.091 267.935));
+}
+
+.login-error {
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.825rem;
+  background-color: color-mix(in oklab, oklch(57.7% 0.245 27.325) 24%, oklch(14.5% 0 none));
+  border: 1px solid color-mix(in oklab, oklch(57.7% 0.245 27.325) 75%, transparent);
+  color: oklch(98.4% 0.019 200.873);
+}
